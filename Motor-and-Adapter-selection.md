@@ -1,143 +1,189 @@
-# 7.1 MOTOR SIZING CALCULATIONS
+# 7.1 TORQUE CALCULATION
 
-## DRIVE MOTOR CALCULATIONS
+## Drive Motor Torque Calculation
 
 Mass of one BO motor = 65 g
 
-Total BO motors used = 4
+Number of BO motors = 4
 
 Total mass of BO motors = 65 × 4 = 260 g
 
 Mass of chassis = 500 g
 
-Mass of ESP32 + L298N + Relay + Sensors = 250 g
+Mass of ESP32, L298N, Relay and Sensors = 250 g
 
-Mass of water pump = 150 g
+Mass of Water Pump = 150 g
 
-Mass of rack and pinion mechanism = 200 g
+Mass of Rack and Pinion Mechanism = 200 g
 
-Mass of battery/adapter setup = 300 g
+Mass of Adapter and Wiring = 300 g
 
-TOTAL MASS OF ROBOT =
+Total Mass of Robot
 
-260 + 500 + 250 + 150 + 200 + 300
+= 260 + 500 + 250 + 150 + 200 + 300
 
 = 1660 g
 
 = 1.66 kg
 
-TOTAL FORCE = m × g
+Force Required
+
+F = m × g
 
 = 1.66 × 9.81
 
 = 16.28 N
 
-Radius of wheel = 0.03 m
+Wheel Radius = 0.03 m
 
-TORQUE REQUIRED = Force × Radius
+Torque Required
+
+T = F × r
 
 = 16.28 × 0.03
 
-= 0.4884 N-m
+= 0.488 N-m
 
-INCLUDING FACTOR OF SAFETY (F.O.S = 1.5)
+Including Factor of Safety (F.O.S = 1.5)
 
-TOTAL TORQUE REQUIRED =
+Total Torque Required
 
-0.4884 × 1.5
+= 0.488 × 1.5
 
-= 0.7326 N-m
+= 0.732 N-m
 
-THEREFORE:-
+Therefore, the minimum torque required for robot movement is 0.732 N-m.
 
-THE MOTOR SELECTED IS 12V BO GEAR MOTOR WHICH PRODUCES APPROXIMATELY 1 N-m TORQUE AND HAS CURRENT RATING OF 500mA.
+Rack and Pinion Motor Torque Calculation
 
-# WATER PUMP MOTOR CALCULATIONS
+Mass of Rack Mechanism = 0.2 kg
 
-Voltage required for pump = 12V
+Force Required
 
-Current required for pump = 1.5A
-
-Power of pump = V × I
-
-= 12 × 1.5
-
-= 18W
-
-THEREFORE:-
-
-THE SELECTED 12V DC WATER PUMP IS SUITABLE FOR WATER SPRAYING APPLICATION.
-
-# RACK AND PINION DC MOTOR CALCULATIONS
-
-Mass of nozzle mechanism = 200 g
-
-Force required =
-
-0.2 × 9.81
+F = 0.2 × 9.81
 
 = 1.962 N
 
-Radius of pinion gear = 0.01 m
+Pinion Radius = 0.01 m
 
-TORQUE REQUIRED =
+Torque Required
 
-1.962 × 0.01
+T = F × r
 
-= 0.01962 N-m
+= 1.962 × 0.01
 
-INCLUDING FACTOR OF SAFETY (F.O.S = 1.5)
+= 0.0196 N-m
 
-TOTAL TORQUE REQUIRED =
+Including Factor of Safety (1.5)
 
-0.01962 × 1.5
+Total Torque Required
 
-= 0.02943 N-m
+= 0.0196 × 1.5
 
-THEREFORE:-
+= 0.0294 N-m
 
-THE SELECTED 12V DC MOTOR IS SUITABLE FOR OPERATING THE RACK AND PINION MECHANISM.
+Therefore, the minimum torque required for rack and pinion operation is 0.0294 N-m.
 
-# 7.2 ADAPTER CALCULATIONS
 
-Current required by 4 BO motors = 2A
+# 7.2 MOTOR SELECTION CALCULATION
 
-Current required by water pump = 1.5A
+## Drive Motor Selection
 
-Current required by rack motor = 0.5A
+Required Torque = 0.732 N-m
 
-Current required by ESP32 + sensors + relay = 0.5A
+Selected Motor = 12V BO Geared Motor
 
-TOTAL CURRENT REQUIRED =
+Available Torque ≈ 1 N-m
 
-2 + 1.5 + 0.5 + 0.5
+Current Rating ≈ 500 mA
+
+Since the available torque is greater than the required torque, the selected BO geared motor is suitable for robot movement.
+
+##  Rack and Pinion Motor Selection
+
+Required Torque = 0.0294 N-m
+
+Selected Motor = 12V DC Geared Motor (60 RPM)
+
+Available Torque > 0.0294 N-m
+
+Current Rating ≈ 500 mA
+
+Therefore, the selected 12V DC geared motor is suitable for operating the rack and pinion mechanism.
+
+## Water Pump Selection
+
+Selected Pump = 12V DC Water Pump
+
+Voltage Rating = 12V
+
+Current Rating = 1.5A
+
+Power Consumption
+
+P = V × I
+
+= 12 × 1.5
+
+= 18 W
+
+Therefore, the selected water pump is suitable for water spraying applications.
+
+
+# 7.3 ADAPTER SELECTION CALCULATION
+
+
+Current Required by 4 BO Motors = 2A
+
+Current Required by Water Pump = 1.5A
+
+Current Required by Rack Motor = 0.5A
+
+Current Required by ESP32, Sensors and Relay = 0.5A
+
+Total Current Required
+
+= 2 + 1.5 + 0.5 + 0.5
 
 = 4.5A
 
 Required Voltage = 12V
 
-POWER REQUIRED = V × I
+Power Required
+
+P = V × I
 
 = 12 × 4.5
 
 = 54W
 
-THEREFORE:-
+Selected Adapter = 12V 5A DC Adapter
 
-THE ADAPTER SELECTED IS 12V 5A DC ADAPTER WHICH IS SUITABLE TO RUN THE COMPLETE FIRE FIGHTING ROBOT SYSTEM.
+Power Available
 
-# 7.3 EMBODIED ENERGY CALCULATIONS
+= 12 × 5
 
-Mass of electronic components = 0.5 kg
+= 60W
 
-Average embodied energy factor = 150 MJ/kg
+Since 60W > 54W, the selected 12V 5A adapter is suitable for powering the complete fire-fighting robot system.
 
-EMBODIED ENERGY =
+# 7.4 EMBODIED ENERGY CALCULATION
 
-0.5 × 150
+Total Embodied Energy
 
-= 75 MJ
+= 0.267 + 0.00036 + 0.00075 + 0.006 + 0.012816
 
-THEREFORE:-
+= 0.286926 MJ
 
-THE TOTAL EMBODIED ENERGY OF THE FIRE FIGHTING ROBOT IS APPROXIMATELY 75 MJ.
+≈ 0.287 MJ
+
+Reduction Using Alternative Materials
+
+≈ 35%
+
+Alternative Materials Used:
+
+Recycled Plastic instead of Acrylic
+Aluminum instead of Steel Components
+
+Therefore, the total embodied energy of the fire-fighting robot is approximately 0.287 MJ and can be reduced by approximately 35% using alternative materials.
